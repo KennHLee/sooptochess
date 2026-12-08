@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>숲토체스 로그인</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="background:#0a1838;color:#eaf6ff;font-family:sans-serif;text-align:center;padding-top:120px;font-size:20px">
+<h1>숲토체스</h1><p id="m">로그인 처리 중…</p>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  var d = { code: q.get('code') || '', error: q.get('error_description') || h.get('error_description') || '' };
+  try { if (window.opener) window.opener.postMessage({ sooptoAuth: d }, '*'); } catch (e) {}
+  try { localStorage.setItem('sooptoAuth', JSON.stringify(d)); } catch (e) {}
+  document.getElementById('m').textContent = d.code ? '로그인 완료! 게임으로 돌아가세요. 이 창은 곧 닫혀요.' : ('로그인 실패: ' + d.error);
+  if (d.code) setTimeout(function () { window.close(); }, 900);
+})();
+</script></body></html>
